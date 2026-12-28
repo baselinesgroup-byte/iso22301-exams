@@ -1,0 +1,2477 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ISO 22301 Lead Implementer Mock Exams</title>
+<meta name="description" content="Timed practice exams for the ISO 22301:2019 BCMS Lead Implementer certification, with scoring, results by clause and explanations.">
+<style>
+:root{color-scheme:light;--navy:#0b1433;--blue:#3b4fd8;--teal:#4fc1c6;--sun:#f7e463;--red:#c5301b;--ok:#0b6f75;--ink:#101833;--soft:#535b78;--line:#cfd3e2;--tint:#eef0fc}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:90px}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.55 "Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}
+h1,h2{line-height:1.1;letter-spacing:-.015em;text-wrap:balance}
+[hidden]{display:none!important}
+.wrap{max-width:1160px;margin:auto;padding-inline:max(16px,4vw)}
+button{font-family:inherit;font-size:16px;font-weight:600;line-height:1.2;min-height:46px;padding:10px 22px;border-radius:8px;border:1.5px solid var(--blue);background:#fff;color:var(--blue);cursor:pointer}
+button:hover{background:var(--tint)}
+button.main{background:var(--blue);color:#fff}
+button.main:hover{background:#2c3dba}
+button:disabled{opacity:.4;cursor:default;background:#fff}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+[tabindex="-1"]:focus{outline:none}
+
+/* Start screen */
+#start{background:var(--navy);color:#fff;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
+#start .wrap{width:100%;padding-block:clamp(36px,7vh,80px) 32px}
+#start h1{font-size:clamp(34px,5.4vw,60px);font-weight:750}
+#start .sub{font-size:clamp(20px,2.4vw,27px);color:#c9d0f2;margin-top:10px}
+#start .go{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+#start .go button.main{background:var(--sun);border-color:var(--sun);color:var(--navy);font-size:19px;min-height:56px;padding-inline:34px}
+#start .go button.main:hover{background:#fff;border-color:#fff}
+#start .go button:not(.main){background:none;color:#fff;border-color:#7f8bd0}
+#start .note{margin-top:18px;color:#c9d0f2;font-size:16px;max-width:64ch}
+#start :focus-visible{outline-color:#fff}
+#start .curve{flex:1;height:auto;min-height:170px}
+
+/* Home */
+#home header{background:var(--navy);color:#fff}
+#home header .wrap{padding-block:clamp(32px,6vh,64px) 30px}
+#home h1{font-size:clamp(34px,5vw,56px);font-weight:750}
+#home header p{font-size:clamp(18px,2vw,22px);color:#c9d0f2;margin-top:12px;max-width:56ch}
+.facts{display:flex;flex-wrap:wrap;gap:14px 44px;margin:26px 0 0}
+.facts div{display:flex;flex-direction:column-reverse}
+.facts dt{color:#c9d0f2;font-size:15px}
+.facts dd{margin:0;font-size:31px;font-weight:700;line-height:1.2;font-variant-numeric:tabular-nums}
+.curve{display:flex;gap:3px;height:clamp(80px,15vh,150px)}
+.curve i{flex:1}
+#rows{padding-block:clamp(14px,3vw,30px) 8px}
+.row{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr) 190px;gap:14px clamp(20px,4vw,52px);align-items:center;padding:24px 0;border-bottom:1.5px solid var(--line)}
+.row h2{font-size:23px}
+.row p{font-size:16px;color:var(--soft);margin-top:4px}
+.row .big{font-size:21px;font-weight:700;line-height:1.3;color:var(--soft)}
+.row .big.pass{color:var(--ok)}.row .big.fail{color:var(--red)}.row .big.going{color:var(--blue)}
+.track{height:12px;background:#e3e6f2;margin-top:9px;position:relative}
+.track i{display:block;height:100%;background:var(--blue)}
+.pass~.track i{background:#1a9aa1}.fail~.track i{background:#e8452c}
+.track u{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--navy)}
+.acts{display:grid;gap:8px}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding-block:22px 40px}
+.tools p{flex:1 1 320px;font-size:15px;color:var(--soft)}
+.back{background:none!important;color:#fff!important;border-color:#7f8bd0!important;margin-bottom:26px}
+.back:hover{background:#1c2858!important}
+#qt,.item h3,#dp{white-space:pre-line}
+
+/* Exam */
+#bar{position:sticky;top:0;z-index:2;background:var(--navy);color:#fff}
+#bar .wrap{display:flex;align-items:center;gap:14px;padding-block:10px}
+#bar b{flex:1;font-size:16px;line-height:1.25}
+#clock{font-size:25px;font-weight:700;font-variant-numeric:tabular-nums;padding:2px 12px;border-radius:6px}
+#clock.warn{background:var(--sun);color:var(--navy)}
+#clock.last{background:#e8452c;color:#fff}
+#left{height:5px;background:#27325f}
+#left i{display:block;height:100%;background:var(--teal)}
+#left.warn i{background:var(--sun)}
+#left.last i{background:#e8452c}
+#body{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:clamp(28px,5vw,72px);padding-block:clamp(22px,4vw,46px)}
+.qtop{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+.qtop h2{font-size:18px;color:var(--blue);letter-spacing:0}
+#flag{min-height:44px;padding:8px 14px;font-size:15px}
+#flag[aria-pressed=true]{background:var(--sun);border-color:var(--navy);color:var(--navy)}
+fieldset{border:0;margin:0;padding:0}
+legend{padding:0;font-size:clamp(20px,2.3vw,25px);line-height:1.35;font-weight:650;margin-bottom:20px}
+.opt{display:grid;grid-template-columns:36px minmax(0,1fr);gap:14px;align-items:start;padding:13px 14px;border:1.5px solid var(--line);border-radius:10px;margin-bottom:10px;cursor:pointer;position:relative}
+.opt:hover{border-color:var(--blue)}
+.opt input{position:absolute;opacity:0;width:1px;height:1px}
+.let{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;border:1.5px solid var(--soft);font-weight:700;font-size:16px}
+.opt span:last-child{padding-top:5px}
+.opt:has(input:checked){border-color:var(--blue);background:var(--tint)}
+.opt:has(input:checked) .let{background:var(--blue);border-color:var(--blue);color:#fff}
+.opt:has(input:focus-visible){outline:3px solid var(--blue);outline-offset:2px}
+.nav{display:flex;justify-content:space-between;gap:12px;margin-top:22px}
+.nav button{min-width:130px}
+aside h2{font-size:18px;letter-spacing:0;margin-bottom:4px}
+aside p{font-size:15px;color:var(--soft)}
+#map{display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:7px;margin:14px 0}
+#map button{min-height:44px;padding:0;font-size:15px;border-color:var(--line);color:var(--ink);position:relative}
+#map .ans{background:var(--blue);border-color:var(--blue);color:#fff}
+#map .flg::after{content:"";position:absolute;top:-1px;right:-1px;border:8px solid;border-color:var(--sun) var(--sun) transparent transparent;border-top-right-radius:6px;filter:drop-shadow(-1px 1px 0 var(--navy))}
+#map [aria-current]{outline:3px solid var(--navy);outline-offset:1px}
+
+/* Result */
+#score{background:var(--navy);color:#fff}
+#score .wrap{padding-block:clamp(30px,5vw,60px);display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px clamp(28px,6vw,84px);align-items:center}
+#pts{font-size:clamp(76px,13vw,150px);font-weight:750;line-height:.95;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+#pts small{font-size:.36em;color:#c9d0f2;letter-spacing:0;font-weight:600}
+#score h1{font-size:clamp(32px,4.4vw,50px)}
+#score p{color:#dde1f8;margin-top:10px;max-width:58ch}
+#score .go{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+#score button{background:none;color:#fff;border-color:#7f8bd0}
+#score button:hover{background:#1c2858}
+#score button.main{background:var(--sun);border-color:var(--sun);color:var(--navy)}
+#score button.main:hover{background:#fff}
+.end{padding-block:28px 48px}
+#score :focus-visible{outline-color:#fff}
+#res .sec{padding-block:clamp(26px,4vw,46px)}
+#res .sec>h2{font-size:28px;margin-bottom:18px}
+.cl{display:grid;grid-template-columns:minmax(0,290px) minmax(0,1fr) 62px;gap:18px;align-items:center;padding:7px 0}
+.cl div{height:20px;background:#e3e6f2}
+.cl i{display:block;height:100%;background:var(--blue)}
+.cl.low i{background:#e8452c}.cl.low div{background:#fbd9d1}.cl.low b{color:var(--red)}
+.cl b{text-align:right;font-variant-numeric:tabular-nums}
+.key{font-size:15px;color:var(--soft);margin-top:10px}
+#review{border-top:1.5px solid var(--line)}
+#filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+#filters button{min-height:44px;padding:8px 16px;font-size:15px}
+#filters [aria-pressed=true]{background:var(--blue);color:#fff}
+.item{padding:26px 0;border-bottom:1.5px solid var(--line);max-width:860px}
+.item header{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline;font-size:15px;color:var(--soft)}
+.item header b{color:var(--ink);font-size:17px}
+.st{font-weight:700}.st.right{color:var(--ok)}.st.wrong,.st.none{color:var(--red)}
+.item h3{font-size:19px;line-height:1.4;font-weight:650;margin:6px 0 12px}
+.item ol{list-style:none;margin:0;padding:0}
+.item li{display:grid;grid-template-columns:24px minmax(0,1fr);gap:8px;padding:8px 12px;border-radius:7px;margin-bottom:4px}
+.item li b:first-child{color:inherit}
+.item li em{font-style:normal;font-weight:700;font-size:15px;display:block}
+.item li.key-r{background:#dff4f4}.item li.key-r em{color:var(--ok)}
+.item li.key-w{background:#fde7e2}.item li.key-w em{color:#a82612}
+.why{margin-top:12px;padding:0 12px}
+dialog{border:0;border-radius:14px;padding:26px;max-width:min(460px,calc(100vw - 32px));color:var(--ink);box-shadow:0 20px 60px #0b143366}
+dialog::backdrop{background:#0b1433b3}
+dialog h2{font-size:25px;margin-bottom:10px}
+dialog div{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(max-width:860px){
+ #body{grid-template-columns:minmax(0,1fr)}
+ aside{border-top:1.5px solid var(--line);padding-top:22px}
+}
+@media(max-width:760px){
+ .row{grid-template-columns:minmax(0,1fr)}.acts{display:flex;flex-wrap:wrap}.acts button{flex:1}
+}
+@media(max-width:560px){
+ .facts{gap:14px 28px}
+ #bar b{font-size:14px}#bar .wrap{gap:8px}#finish{padding-inline:14px}#clock{font-size:21px;padding-inline:8px}
+ #score .wrap{grid-template-columns:minmax(0,1fr)}
+ .nav button{flex:1;min-width:0}
+ .cl{grid-template-columns:minmax(0,1fr) auto;gap:4px 12px}.cl div{grid-row:2;grid-column:1/-1}
+}
+@media print{button{display:none}#score{color:#000;background:none}#score p,#pts small{color:#000}.item{break-inside:avoid}}
+</style>
+</head>
+<body>
+
+<!-- ============================ EXAM CONTENT ============================
+     This is the only part to change. Each exam is one block that starts
+     with EXAMS.push({ and ends with });
+
+     To add an exam: copy a whole block, from its <script> line to its
+     </script> line, paste it after the last block and change:
+       id        a new unique name (saved results are stored under it)
+       title     shown on the home page
+       about     (optional) one line shown under the title
+       minutes, passMark
+       questions
+     The home page picks up the new exam by itself.
+
+     "answer" is the letter of the correct option. "clause" is the main
+     clause number, used for the results by clause. 0 = Introduction.
+     Keep double quotes around text, and write \" for a quote inside it.
+     Do not change the id of an exam that trainees have already used.
+     ===================================================================== -->
+<script>
+const EXAMS = [];
+const CLAUSES = {
+  0: "Introduction",
+  1: "Scope of the standard",
+  2: "Normative references",
+  3: "Terms and definitions",
+  4: "Context of the organization",
+  5: "Leadership",
+  6: "Planning",
+  7: "Support",
+  8: "Operation",
+  9: "Performance evaluation",
+  10: "Improvement",
+};
+</script>
+
+<!-- ==================== EXAM 1 ==================== -->
+<script>
+EXAMS.push({
+  id: "iso-22301-bcms-1",
+  title: "Mock Exam 1",
+  minutes: 60,
+  passMark: 28,
+  questions: [
+    { // Exam 1, question 1
+      clause: 8,
+      question: "What does the business impact analysis help an organization determine?",
+      options: [
+        "Its continuity priorities and requirements",
+        "The yearly profit of each business unit",
+        "The full list of possible threats to its sites",
+        "The candidates for vacant positions",
+      ],
+      answer: "A",
+      explanation: "Clause 8.2.2 requires the organization to use this process to determine business continuity priorities and requirements."
+    },
+    { // Exam 1, question 2
+      clause: 9,
+      question: "What must be determined about monitoring and measurement?",
+      options: [
+        "Which competitor to compare with",
+        "How to increase the audit fees",
+        "What, how, when and by whom",
+        "Where to publish the results",
+      ],
+      answer: "C",
+      explanation: "Clause 9.1 requires the organization to determine what to monitor and measure, the methods, and when and by whom it is done and the results are evaluated."
+    },
+    { // Exam 1, question 3
+      clause: 8,
+      question: "What must each response team have?",
+      options: [
+        "A certified lead auditor",
+        "A separate marketing budget",
+        "An external consultant as its team leader",
+        "Identified personnel and alternates",
+      ],
+      answer: "D",
+      explanation: "Clause 8.4.2.4(a) requires identified personnel and their alternates with the necessary responsibility, authority and competence."
+    },
+    { // Exam 1, question 4
+      clause: 7,
+      question: "What must people working under the organization's control be aware of?",
+      options: [
+        "The salaries of managers",
+        "The business continuity policy",
+        "The detailed results of the risk assessment",
+        "The plans of competitors",
+      ],
+      answer: "B",
+      explanation: "Clause 7.3(a) requires awareness of the policy. People must also know their contribution, their role in disruptions, and the implications of not conforming."
+    },
+    { // Exam 1, question 5
+      clause: 8,
+      question: "What is the aim of the recovery processes in ISO 22301?",
+      options: [
+        "To reduce the number of activities",
+        "To return activities from temporary measures",
+        "To move all activities to a new country",
+        "To make the temporary measures a permanent arrangement",
+      ],
+      answer: "B",
+      explanation: "Clause 8.4.5 requires documented processes to restore and return business activities from the temporary measures adopted during and after a disruption."
+    },
+    { // Exam 1, question 6
+      clause: 0,
+      question: "Which of the following is NOT a component of a BCMS?",
+      options: [
+        "Documented information",
+        "Competent people",
+        "A sales plan",
+        "A policy",
+      ],
+      answer: "C",
+      explanation: "The Introduction (0.1) lists the components: a policy, competent people with defined responsibilities, management processes, and documented information. A sales plan is not one of them."
+    },
+    { // Exam 1, question 7
+      clause: 6,
+      question: "Which clause of ISO 22301 covers business continuity objectives?",
+      options: [
+        "Clause 4",
+        "Clause 6",
+        "Clause 7",
+        "Clause 9",
+      ],
+      answer: "B",
+      explanation: "Clause 6.2 covers business continuity objectives and planning to achieve them. It is part of Clause 6, Planning."
+    },
+    { // Exam 1, question 8
+      clause: 3,
+      question: "What is a nonconformity?",
+      options: [
+        "A result that exceeds its target",
+        "A risk accepted by management",
+        "Non-fulfilment of a requirement",
+        "A planned change to a process",
+      ],
+      answer: "C",
+      explanation: "Clause 3.19 defines nonconformity as the non-fulfilment of a requirement."
+    },
+    { // Exam 1, question 9
+      clause: 5,
+      question: "Who assigns responsibilities and authorities for the BCMS?",
+      options: [
+        "The certification body",
+        "Top management",
+        "The internal auditor",
+        "The customers",
+      ],
+      answer: "B",
+      explanation: "Clause 5.3 requires top management to ensure that responsibilities and authorities for relevant roles are assigned and communicated."
+    },
+    { // Exam 1, question 10
+      clause: 6,
+      question: "Which of the following is NOT a requirement for business continuity objectives?",
+      options: [
+        "To be communicated",
+        "To be monitored",
+        "To be consistent with the policy",
+        "To be approved by customers",
+      ],
+      answer: "D",
+      explanation: "Clause 6.2.1 requires objectives to be consistent with the policy, measurable if practicable, monitored, communicated and updated. Customer approval is not required."
+    },
+    { // Exam 1, question 11
+      clause: 8,
+      question: "When must the BIA and risk assessment be reviewed?",
+      options: [
+        "After each complaint that is received from a customer",
+        "At planned intervals and after significant changes",
+        "At the end of each working day",
+        "At the request of competitors",
+      ],
+      answer: "B",
+      explanation: "Clause 8.2.1(b) requires review at planned intervals and when there are significant changes within the organization or its context."
+    },
+    { // Exam 1, question 12
+      clause: 7,
+      question: "What must be kept as evidence of competence?",
+      options: [
+        "Financial statements",
+        "Verbal confirmation from a manager",
+        "Customer feedback",
+        "Documented information",
+      ],
+      answer: "D",
+      explanation: "Clause 7.2(d) requires the organization to retain appropriate documented information as evidence of competence."
+    },
+    { // Exam 1, question 13
+      clause: 6,
+      question: "Why does an organization determine risks and opportunities when planning the BCMS?",
+      options: [
+        "To replace the policy",
+        "To identify natural disasters near its sites",
+        "To assure its intended outcomes",
+        "To select a new supplier",
+      ],
+      answer: "C",
+      explanation: "Clause 6.1.1 gives three reasons: to assure that the BCMS can achieve its intended outcomes, to prevent or reduce undesired effects, and to achieve continual improvement."
+    },
+    { // Exam 1, question 14
+      clause: 5,
+      question: "Which commitment must the business continuity policy include?",
+      options: [
+        "To continually improve the BCMS",
+        "To avoid external audits",
+        "To double the yearly profit",
+        "To obtain certification within one year",
+      ],
+      answer: "A",
+      explanation: "Clause 5.2.1 requires commitments to satisfy applicable requirements and to continually improve the BCMS."
+    },
+    { // Exam 1, question 15
+      clause: 9,
+      question: "Who must review the BCMS at planned intervals?",
+      options: [
+        "The regulator",
+        "The customers",
+        "The suppliers",
+        "Top management",
+      ],
+      answer: "D",
+      explanation: "Clause 9.3.1 requires top management to review the organization's BCMS at planned intervals."
+    },
+    { // Exam 1, question 16
+      clause: 4,
+      question: "Which clause of ISO 22301 covers the scope of the BCMS?",
+      options: [
+        "Clause 4",
+        "Clause 6",
+        "Clause 8",
+        "Clause 10",
+      ],
+      answer: "A",
+      explanation: "Clause 4.3 covers how to determine the scope of the BCMS. It is part of Clause 4, Context of the organization."
+    },
+    { // Exam 1, question 17
+      clause: 1,
+      question: "To which organizations does ISO 22301 apply?",
+      options: [
+        "All organizations of any type and size",
+        "Only companies listed on a stock market",
+        "Only government bodies and banks",
+        "Only large companies with many sites",
+      ],
+      answer: "A",
+      explanation: "Clause 1 states that the requirements are generic and apply to all organizations, or parts of them, regardless of type, size and nature."
+    },
+    { // Exam 1, question 18
+      clause: 5,
+      question: "How does top management show commitment to the BCMS?",
+      options: [
+        "By writing every procedure",
+        "By avoiding all changes",
+        "By making resources available",
+        "By performing internal audits",
+      ],
+      answer: "C",
+      explanation: "Clause 5.1(c) requires top management to ensure that the resources needed for the BCMS are available. It does not have to do every task itself."
+    },
+    { // Exam 1, question 19
+      clause: 8,
+      question: "Which term describes the minimum acceptable level of products and services during a disruption?",
+      options: [
+        "Maximum tolerable period of disruption (MTPD)",
+        "Recovery point objective (RPO)",
+        "Recovery time objective (RTO)",
+        "Minimum business continuity objective (MBCO)",
+      ],
+      answer: "D",
+      explanation: "ISO 22301:2019 does not use the term MBCO, but you may meet it in exams. The closest wording is in Clause 8.2.2(e): resuming activities at a specified minimum acceptable capacity."
+    },
+    { // Exam 1, question 20
+      clause: 10,
+      question: "What is continual improvement of the BCMS based on?",
+      options: [
+        "Personal opinions and rumours",
+        "Qualitative and quantitative measures",
+        "The approval of the certification body",
+        "Competitor prices and discounts",
+      ],
+      answer: "B",
+      explanation: "Clause 10.2 requires improvement of the suitability, adequacy and effectiveness of the BCMS, based on qualitative and quantitative measures."
+    },
+    { // Exam 1, question 21
+      clause: 8,
+      question: "What does MTPD stand for?",
+      options: [
+        "Minimum tolerable profit and debt",
+        "Maximum tolerable period of disruption",
+        "Minimum time for planned delivery",
+        "Maximum training period for departments",
+      ],
+      answer: "B",
+      explanation: "Note 1 in Clause 8.2.2 uses this name for the time frame within which the impacts of not resuming activities would become unacceptable. Some exams call it maximum tolerable downtime (MTD)."
+    },
+    { // Exam 1, question 22
+      clause: 10,
+      question: "What must an organization do first when a nonconformity occurs?",
+      options: [
+        "Dismiss the person responsible",
+        "Cancel the next internal audit",
+        "React to control and correct it",
+        "Change the scope of the BCMS",
+      ],
+      answer: "C",
+      explanation: "Clause 10.1.2(a) requires the organization to react to the nonconformity, take action to control and correct it, and deal with the consequences."
+    },
+    { // Exam 1, question 23
+      clause: 3,
+      question: "Which term means an event that could lead to a disruption, loss, emergency or crisis?",
+      options: [
+        "Impact",
+        "Nonconformity",
+        "Objective",
+        "Incident",
+      ],
+      answer: "D",
+      explanation: "Clause 3.14 defines an incident as an event that can be, or could lead to, a disruption, loss, emergency or crisis."
+    },
+    { // Exam 1, question 24
+      clause: 7,
+      question: "Which clause of ISO 22301 covers documented information?",
+      options: [
+        "Clause 5",
+        "Clause 7",
+        "Clause 9",
+        "Clause 10",
+      ],
+      answer: "B",
+      explanation: "Clause 7.5 covers documented information. It is part of Clause 7, Support."
+    },
+    { // Exam 1, question 25
+      clause: 3,
+      question: "What is business continuity?",
+      options: [
+        "The capability to keep delivering during a disruption",
+        "The ability to prevent every possible incident",
+        "The process of increasing sales after a crisis",
+        "The transfer of all operational risks to an insurance company",
+      ],
+      answer: "A",
+      explanation: "Clause 3.3 defines business continuity as the capability to continue delivering products and services within acceptable time frames at predefined capacity during a disruption."
+    },
+    { // Exam 1, question 26
+      clause: 8,
+      question: "Which of the following must every business continuity plan include?",
+      options: [
+        "Its purpose, scope and objectives",
+        "The sales targets for the year",
+        "Its printing cost and page count",
+        "The personal files of employees",
+      ],
+      answer: "A",
+      explanation: "Clause 8.4.4.3(a) requires each plan to include its purpose, scope and objectives."
+    },
+    { // Exam 1, question 27
+      clause: 3,
+      question: "Which term means a set of activities that transforms inputs into outputs?",
+      options: [
+        "Policy",
+        "Performance",
+        "Resource",
+        "Process",
+      ],
+      answer: "D",
+      explanation: "Clause 3.26 defines a process as a set of interrelated or interacting activities which transforms inputs into outputs."
+    },
+    { // Exam 1, question 28
+      clause: 0,
+      question: "Which stage of the PDCA cycle establishes the BCMS?",
+      options: [
+        "Plan",
+        "Do",
+        "Check",
+        "Act",
+      ],
+      answer: "A",
+      explanation: "The Introduction (0.3) links Plan with establishing the BCMS, Do with implementing and operating it, Check with monitoring and reviewing it, and Act with maintaining and improving it."
+    },
+    { // Exam 1, question 29
+      clause: 3,
+      question: "Who is top management?",
+      options: [
+        "Those who own shares in the organization",
+        "Those who supply goods to the organization",
+        "Those who direct and control the organization",
+        "Those who audit the organization and report its results",
+      ],
+      answer: "C",
+      explanation: "Clause 3.31 defines top management as the person or group of people who directs and controls an organization at the highest level."
+    },
+    { // Exam 1, question 30
+      clause: 4,
+      question: "What must an organization do with exclusions from the BCMS scope?",
+      options: [
+        "Review them with competitors",
+        "Document and explain them",
+        "Keep them confidential",
+        "Send them to customers",
+      ],
+      answer: "B",
+      explanation: "Clause 4.3.2 requires exclusions to be documented and explained. They must not affect the organization's ability and responsibility to provide business continuity."
+    },
+    { // Exam 1, question 31
+      clause: 7,
+      question: "Why must documented information be controlled?",
+      options: [
+        "To keep it available and protected",
+        "To make it available to the public without limits",
+        "To hide it from the auditors",
+        "To sell it to other companies",
+      ],
+      answer: "A",
+      explanation: "Clause 7.5.3.1 requires control so that documented information is available and suitable for use when needed, and adequately protected."
+    },
+    { // Exam 1, question 32
+      clause: 8,
+      question: "Which risks does the risk assessment in Clause 8 address?",
+      options: [
+        "Risks of a fall in the share price",
+        "Risks of delay in product design",
+        "Risks of disruption to prioritized activities",
+        "Risks of losing part of the market to a new competitor",
+      ],
+      answer: "C",
+      explanation: "Clause 8.2.3(a) requires the organization to identify the risks of disruption to its prioritized activities and to their required resources."
+    },
+    { // Exam 1, question 33
+      clause: 3,
+      question: "What is competence?",
+      options: [
+        "The number of years a person has spent in the same job",
+        "The willingness to work overtime",
+        "The authority to approve budgets",
+        "The ability to apply knowledge and skills",
+      ],
+      answer: "D",
+      explanation: "Clause 3.6 defines competence as the ability to apply knowledge and skills to achieve intended results."
+    },
+    { // Exam 1, question 34
+      clause: 8,
+      question: "What are business continuity strategies based on?",
+      options: [
+        "The BIA and risk assessment outputs",
+        "The opinions of the shareholders",
+        "The continuity plans of similar organizations",
+        "The number of company vehicles",
+      ],
+      answer: "A",
+      explanation: "Clause 8.3.1 requires strategies to be identified and selected based on the outputs of the business impact analysis and risk assessment."
+    },
+    { // Exam 1, question 35
+      clause: 8,
+      question: "What is the first priority for response teams during a disruption?",
+      options: [
+        "Life safety",
+        "Customer discounts",
+        "Financial results",
+        "Company reputation",
+      ],
+      answer: "A",
+      explanation: "Clause 8.4.2.3(e) requires teams to establish priorities using life safety as the first priority."
+    },
+    { // Exam 1, question 36
+      clause: 5,
+      question: "How must the business continuity policy be made available?",
+      options: [
+        "As a television advertisement",
+        "As a private conversation",
+        "As documented information",
+        "As a verbal statement",
+      ],
+      answer: "C",
+      explanation: "Clause 5.2.2(a) requires the policy to be available as documented information. It must also be communicated within the organization."
+    },
+    { // Exam 1, question 37
+      clause: 2,
+      question: "Which document is the normative reference of ISO 22301?",
+      options: [
+        "ISO 31000",
+        "ISO 22300",
+        "ISO 14001",
+        "ISO 9001",
+      ],
+      answer: "B",
+      explanation: "Clause 2 lists one normative reference: ISO 22300, Security and resilience – Vocabulary."
+    },
+    { // Exam 1, question 38
+      clause: 9,
+      question: "Which clause of ISO 22301 covers internal audit?",
+      options: [
+        "Clause 6",
+        "Clause 7",
+        "Clause 8",
+        "Clause 9",
+      ],
+      answer: "D",
+      explanation: "Clause 9.2 covers internal audit. It is part of Clause 9, Performance evaluation."
+    },
+    { // Exam 1, question 39
+      clause: 4,
+      question: "What must an organization determine to understand its context?",
+      options: [
+        "Sales and marketing targets",
+        "Product colours and designs",
+        "External and internal issues",
+        "Salaries and staff benefits",
+      ],
+      answer: "C",
+      explanation: "Clause 4.1 requires the organization to determine the external and internal issues that are relevant to its purpose and affect its ability to achieve the intended outcomes of its BCMS."
+    },
+    { // Exam 1, question 40
+      clause: 7,
+      question: "What must an organization determine about its BCMS communications?",
+      options: [
+        "How to reduce telephone bills",
+        "How to advertise new products",
+        "Which logo and colours to use",
+        "What, when, how and with whom",
+      ],
+      answer: "D",
+      explanation: "Clause 7.4 requires the organization to determine on what, when, with whom and how it will communicate, and who will communicate."
+    },
+  ]
+});
+</script>
+
+<!-- ==================== EXAM 2 ==================== -->
+<script>
+EXAMS.push({
+  id: "iso-22301-bcms-2",
+  title: "Mock Exam 2",
+  minutes: 60,
+  passMark: 28,
+  questions: [
+    { // Exam 2, question 1
+      clause: 7,
+      question: "What must be reviewed and approved when documented information is created?",
+      options: [
+        "Its suitability and adequacy",
+        "Its number of pages",
+        "Its translation into other languages",
+        "Its sales potential",
+      ],
+      answer: "A",
+      explanation: "Clause 7.5.2(c) requires review and approval for suitability and adequacy."
+    },
+    { // Exam 2, question 2
+      clause: 8,
+      question: "What must business continuity solutions be able to do?",
+      options: [
+        "Be activated when needed",
+        "Replace top management",
+        "Remove all possible risks",
+        "Generate extra revenue",
+      ],
+      answer: "A",
+      explanation: "Clause 8.3.5 requires solutions to be implemented and maintained so that they can be activated when needed."
+    },
+    { // Exam 2, question 3
+      clause: 3,
+      question: "What is corrective action?",
+      options: [
+        "Action to increase the budget of a project",
+        "Action to eliminate the cause of a nonconformity",
+        "Action to reward an employee for good work",
+        "Action to restore a building or a site after a serious incident",
+      ],
+      answer: "B",
+      explanation: "Clause 3.9 defines corrective action as action to eliminate the causes of a nonconformity and to prevent recurrence."
+    },
+    { // Exam 2, question 4
+      clause: 9,
+      question: "What is the purpose of the management review?",
+      options: [
+        "To keep the BCMS suitable and effective",
+        "To approve employees' holiday requests",
+        "To compare prices with other companies",
+        "To test the backup power generator",
+      ],
+      answer: "A",
+      explanation: "Clause 9.3.1 requires review of the BCMS to ensure its continuing suitability, adequacy and effectiveness."
+    },
+    { // Exam 2, question 5
+      clause: 8,
+      question: "Which clause of ISO 22301 covers the exercise programme?",
+      options: [
+        "Clause 5",
+        "Clause 6",
+        "Clause 8",
+        "Clause 10",
+      ],
+      answer: "C",
+      explanation: "Clause 8.5 covers the exercise programme. It is part of Clause 8, Operation."
+    },
+    { // Exam 2, question 6
+      clause: 6,
+      question: "Where are risks of business disruption addressed, according to Clause 6.1?",
+      options: [
+        "In Clause 4.1",
+        "In Clause 7.3",
+        "In Clause 8.2",
+        "In Clause 9.3",
+      ],
+      answer: "C",
+      explanation: "The note in Clause 6.1.2 states that its risks and opportunities relate to the effectiveness of the management system. Risks of disruption to the business are addressed in Clause 8.2."
+    },
+    { // Exam 2, question 7
+      clause: 5,
+      question: "What does the business continuity policy provide a framework for?",
+      options: [
+        "Setting business continuity objectives",
+        "Selecting the external certification body",
+        "Designing the company website",
+        "Selecting new shareholders",
+      ],
+      answer: "A",
+      explanation: "Clause 5.2.1(b) requires the policy to provide a framework for setting business continuity objectives."
+    },
+    { // Exam 2, question 8
+      clause: 8,
+      question: "What must an exercise produce?",
+      options: [
+        "A formal post-exercise report",
+        "A certificate for each person who took part",
+        "A revised company logo",
+        "A new product catalogue",
+      ],
+      answer: "A",
+      explanation: "Clause 8.5(e) requires formalized post-exercise reports that contain outcomes, recommendations and actions to implement improvements."
+    },
+    { // Exam 2, question 9
+      clause: 8,
+      question: "How does the RTO relate to the MTPD?",
+      options: [
+        "It is always longer than the MTPD",
+        "It has no relation to the MTPD",
+        "It replaces the MTPD",
+        "It is set within the MTPD",
+      ],
+      answer: "D",
+      explanation: "Clause 8.2.2(e) sets the RTO within the time frame identified in 8.2.2(d), which is the MTPD."
+    },
+    { // Exam 2, question 10
+      clause: 0,
+      question: "Which stage of the PDCA cycle includes monitoring and reviewing the BCMS?",
+      options: [
+        "Plan",
+        "Do",
+        "Check",
+        "Act",
+      ],
+      answer: "C",
+      explanation: "The Introduction (0.3) describes Check as monitor and review."
+    },
+    { // Exam 2, question 11
+      clause: 7,
+      question: "Which of the following is part of controlling documented information?",
+      options: [
+        "Pricing and discounts",
+        "Hiring and dismissal",
+        "Distribution and access",
+        "Packaging and shipping",
+      ],
+      answer: "C",
+      explanation: "Clause 7.5.3.2 lists distribution, access, retrieval and use, storage and preservation, control of changes, and retention and disposition."
+    },
+    { // Exam 2, question 12
+      clause: 3,
+      question: "Which term means the effect of uncertainty on objectives?",
+      options: [
+        "Impact",
+        "Risk",
+        "Incident",
+        "Performance",
+      ],
+      answer: "B",
+      explanation: "Clause 3.30 defines risk as the effect of uncertainty on objectives."
+    },
+    { // Exam 2, question 13
+      clause: 10,
+      question: "Why does an organization determine the causes of a nonconformity?",
+      options: [
+        "To identify the person who made the mistake",
+        "To reduce the BCMS scope",
+        "To prevent it from recurring",
+        "To delay the next audit",
+      ],
+      answer: "C",
+      explanation: "Clause 10.1.2(b) requires evaluation of the need for action to eliminate the causes, so that the nonconformity does not recur or occur elsewhere."
+    },
+    { // Exam 2, question 14
+      clause: 3,
+      question: "What is a disruption?",
+      options: [
+        "A normal change in the demand for products",
+        "A planned stop of an activity in order to maintain equipment",
+        "An unplanned negative deviation from expected delivery",
+        "A planned improvement in the delivery of services",
+      ],
+      answer: "C",
+      explanation: "Clause 3.10 defines disruption as an incident, anticipated or unanticipated, that causes an unplanned, negative deviation from the expected delivery of products and services."
+    },
+    { // Exam 2, question 15
+      clause: 5,
+      question: "What must the business continuity policy be appropriate to?",
+      options: [
+        "The wishes of the auditor",
+        "The purpose of the organization",
+        "The size of the main building",
+        "The policy of a competitor",
+      ],
+      answer: "B",
+      explanation: "Clause 5.2.1(a) requires the policy to be appropriate to the purpose of the organization."
+    },
+    { // Exam 2, question 16
+      clause: 9,
+      question: "What does an internal audit of the BCMS provide information about?",
+      options: [
+        "Its effect on the prices of products",
+        "The personal performance of each employee",
+        "Its popularity among the customers",
+        "Its conformity and effective implementation",
+      ],
+      answer: "D",
+      explanation: "Clause 9.2.1 requires audits to show whether the BCMS conforms to the organization's own requirements and to ISO 22301, and is effectively implemented and maintained."
+    },
+    { // Exam 2, question 17
+      clause: 4,
+      question: "What must the organization do with applicable legal and regulatory requirements?",
+      options: [
+        "Negotiate and change them",
+        "Identify, assess and document them",
+        "Review them when an audit is announced",
+        "Translate and publish them",
+      ],
+      answer: "B",
+      explanation: "Clause 4.2.2 requires a process to identify, have access to and assess these requirements, and to document this information and keep it up to date."
+    },
+    { // Exam 2, question 18
+      clause: 7,
+      question: "What must the organization provide to establish and maintain the BCMS?",
+      options: [
+        "A new head office",
+        "An annual celebration",
+        "A public website",
+        "The resources needed",
+      ],
+      answer: "D",
+      explanation: "Clause 7.1 requires the organization to determine and provide the resources needed for the BCMS."
+    },
+    { // Exam 2, question 19
+      clause: 8,
+      question: "What does the BIA identify about prioritized activities?",
+      options: [
+        "Their dependencies and resources",
+        "Their selling prices",
+        "Their yearly income and number of customers",
+        "Their office decoration",
+      ],
+      answer: "A",
+      explanation: "Clause 8.2.2(g) and (h) require the BIA to determine the resources needed and the dependencies, including partners and suppliers."
+    },
+    { // Exam 2, question 20
+      clause: 9,
+      question: "Which of the following is an input to the management review?",
+      options: [
+        "Designs of new products",
+        "Business continuity plans of competitors",
+        "Prices of office furniture",
+        "Feedback from interested parties",
+      ],
+      answer: "D",
+      explanation: "Clause 9.3.2(d) lists feedback from interested parties as an input."
+    },
+    { // Exam 2, question 21
+      clause: 0,
+      question: "What does the word \"shall\" indicate in ISO 22301?",
+      options: [
+        "A requirement",
+        "A recommendation",
+        "A possibility",
+        "A permission",
+      ],
+      answer: "A",
+      explanation: "The Introduction (0.5) explains that \"shall\" indicates a requirement, \"should\" a recommendation, \"may\" a permission, and \"can\" a possibility or capability."
+    },
+    { // Exam 2, question 22
+      clause: 8,
+      question: "What does the exercise programme validate over time?",
+      options: [
+        "The quality of customer service",
+        "Continuity strategies and solutions",
+        "Employees' salaries and working hours",
+        "Prices and features of products",
+      ],
+      answer: "B",
+      explanation: "Clause 8.5 requires a programme of exercising and testing to validate over time the effectiveness of business continuity strategies and solutions."
+    },
+    { // Exam 2, question 23
+      clause: 1,
+      question: "What does the extent of applying ISO 22301 depend on?",
+      options: [
+        "Number of company vehicles",
+        "Operating environment and complexity",
+        "Number of auditors available in the country",
+        "Price and colour of products",
+      ],
+      answer: "B",
+      explanation: "Clause 1 states that the extent of application depends on the organization's operating environment and complexity."
+    },
+    { // Exam 2, question 24
+      clause: 3,
+      question: "What is an interested party?",
+      options: [
+        "A person who invests money in several different companies",
+        "A department that manages social events",
+        "A company that offers loans with interest",
+        "A person or organization affected by a decision",
+      ],
+      answer: "D",
+      explanation: "Clause 3.15 defines an interested party as a person or organization that can affect, be affected by, or perceive itself to be affected by a decision or activity."
+    },
+    { // Exam 2, question 25
+      clause: 8,
+      question: "What does the recovery point objective (RPO) help to limit?",
+      options: [
+        "The amount of data lost",
+        "The number of recovery teams",
+        "The cost of the yearly audit",
+        "The length of the exercises",
+      ],
+      answer: "A",
+      explanation: "ISO 22301:2019 does not use the term RPO, but you may meet it in exams. The RPO is the point in time to which data must be recovered. The closest wording is in Clause 8.3.4(b), which lists information and data among the resources for continuity solutions."
+    },
+    { // Exam 2, question 26
+      clause: 10,
+      question: "What is the focus of Clause 10 of ISO 22301?",
+      options: [
+        "Support",
+        "Planning",
+        "Operation",
+        "Improvement",
+      ],
+      answer: "D",
+      explanation: "Clause 10 is Improvement. It covers nonconformity, corrective action and continual improvement."
+    },
+    { // Exam 2, question 27
+      clause: 3,
+      question: "What is a prioritized activity?",
+      options: [
+        "An activity that is completed first every morning",
+        "An activity that brings the highest income in a normal year",
+        "An activity performed by the most senior employee",
+        "An activity given urgency to avoid unacceptable impacts",
+      ],
+      answer: "D",
+      explanation: "Clause 3.25 defines it as an activity to which urgency is given in order to avoid unacceptable impacts to the business during a disruption."
+    },
+    { // Exam 2, question 28
+      clause: 6,
+      question: "How must changes to the BCMS be carried out?",
+      options: [
+        "By an external body",
+        "In complete secrecy",
+        "In a planned manner",
+        "After each working day",
+      ],
+      answer: "C",
+      explanation: "Clause 6.3 requires changes to the BCMS to be carried out in a planned manner."
+    },
+    { // Exam 2, question 29
+      clause: 8,
+      question: "What does a business continuity plan guide an organization to do?",
+      options: [
+        "Respond to and recover from a disruption",
+        "Describe the technical features of its products",
+        "Record the working hours of its employees",
+        "Set its prices for the next year",
+      ],
+      answer: "A",
+      explanation: "Clause 3.4 defines the plan as documented information that guides an organization to respond to a disruption and resume, recover and restore delivery. Clause 8.4.4 sets its content."
+    },
+    { // Exam 2, question 30
+      clause: 4,
+      question: "Which of the following is an example of an interested party?",
+      options: [
+        "A sales target",
+        "A backup server",
+        "A regulator",
+        "An audit report",
+      ],
+      answer: "C",
+      explanation: "The example in Clause 3.15 includes customers, owners, personnel, regulators and partners. Clause 4.2 requires the organization to determine the relevant ones."
+    },
+    { // Exam 2, question 31
+      clause: 7,
+      question: "Which of the following is a basis for competence in ISO 22301?",
+      options: [
+        "Salary, bonus or rank",
+        "Education, training or experience",
+        "Age, nationality or gender",
+        "A formal job title and years of service",
+      ],
+      answer: "B",
+      explanation: "Clause 7.2(b) requires persons to be competent on the basis of appropriate education, training or experience."
+    },
+    { // Exam 2, question 32
+      clause: 7,
+      question: "What is the main subject of Clause 7 of ISO 22301?",
+      options: [
+        "Improvement of the BCMS",
+        "Leadership of the BCMS",
+        "Evaluation of the BCMS",
+        "Support for the BCMS",
+      ],
+      answer: "D",
+      explanation: "Clause 7 is Support. It covers resources, competence, awareness, communication and documented information."
+    },
+    { // Exam 2, question 33
+      clause: 5,
+      question: "What must top management demonstrate with respect to the BCMS?",
+      options: [
+        "Technical repair skills",
+        "Leadership and commitment",
+        "Knowledge of audit software",
+        "Experience in marketing",
+      ],
+      answer: "B",
+      explanation: "Clause 5.1 requires top management to demonstrate leadership and commitment with respect to the BCMS."
+    },
+    { // Exam 2, question 34
+      clause: 4,
+      question: "What does the scope of the BCMS define?",
+      options: [
+        "Its recruitment process",
+        "Its advertising channels",
+        "Its recovery steps for each activity",
+        "Its boundaries and applicability",
+      ],
+      answer: "D",
+      explanation: "Clause 4.3.1 requires the organization to determine the boundaries and applicability of the BCMS to establish its scope."
+    },
+    { // Exam 2, question 35
+      clause: 6,
+      question: "What is the focus of Clause 6 of ISO 22301?",
+      options: [
+        "Operation",
+        "Leadership",
+        "Support",
+        "Planning",
+      ],
+      answer: "D",
+      explanation: "Clause 6 is Planning. It covers risks and opportunities, business continuity objectives, and planning changes to the BCMS."
+    },
+    { // Exam 2, question 36
+      clause: 5,
+      question: "Which clause of ISO 22301 covers the business continuity policy?",
+      options: [
+        "Clause 4",
+        "Clause 5",
+        "Clause 7",
+        "Clause 9",
+      ],
+      answer: "B",
+      explanation: "Clause 5.2 covers the policy. It is part of Clause 5, Leadership."
+    },
+    { // Exam 2, question 37
+      clause: 8,
+      question: "What does the recovery time objective (RTO) represent?",
+      options: [
+        "The working hours of the response team",
+        "The time needed to print a plan",
+        "The target time for resuming an activity",
+        "The time spent on yearly audits",
+      ],
+      answer: "C",
+      explanation: "Clause 8.2.2(e) describes prioritized time frames for resuming disrupted activities at a specified minimum acceptable capacity. Note 2 names this the recovery time objective."
+    },
+    { // Exam 2, question 38
+      clause: 0,
+      question: "What is a financial benefit of a BCMS?",
+      options: [
+        "Higher product prices",
+        "Faster debt collection",
+        "Lower costs of disruptions",
+        "Guaranteed growth in yearly sales",
+      ],
+      answer: "C",
+      explanation: "The Introduction (0.2) lists reducing the direct and indirect costs of disruptions, and reducing legal and financial exposure."
+    },
+    { // Exam 2, question 39
+      clause: 8,
+      question: "Why does an organization need a response structure?",
+      options: [
+        "To organize the annual holidays",
+        "To give timely warning and communication",
+        "To increase the number of managers",
+        "To transfer decisions to an external organization",
+      ],
+      answer: "B",
+      explanation: "Clause 8.4.1 requires a response structure that enables timely warning and communication to relevant interested parties."
+    },
+    { // Exam 2, question 40
+      clause: 3,
+      question: "Which term means the outcome of a disruption affecting objectives?",
+      options: [
+        "Impact",
+        "Risk",
+        "Policy",
+        "Audit",
+      ],
+      answer: "A",
+      explanation: "Clause 3.13 defines impact as the outcome of a disruption affecting objectives."
+    },
+  ]
+});
+</script>
+
+<!-- ==================== EXAM 3 ==================== -->
+<script>
+EXAMS.push({
+  id: "iso-22301-bcms-3",
+  title: "Mock Exam 3",
+  minutes: 60,
+  passMark: 28,
+  questions: [
+    { // Exam 3, question 1
+      clause: 8,
+      question: "What does the BIA assess over time?",
+      options: [
+        "The performance of the employees",
+        "The cost of training",
+        "The impacts of disruption",
+        "The growth of sales",
+      ],
+      answer: "C",
+      explanation: "Clause 8.2.2(c) requires the organization to assess the impacts over time resulting from the disruption of its activities."
+    },
+    { // Exam 3, question 2
+      clause: 7,
+      question: "What does version control help to manage?",
+      options: [
+        "Changes in share prices",
+        "Changes in the weather",
+        "Changes in customer taste",
+        "Changes to documents",
+      ],
+      answer: "D",
+      explanation: "Clause 7.5.3.2(c) gives version control as an example of the control of changes."
+    },
+    { // Exam 3, question 3
+      clause: 3,
+      question: "What is documented information?",
+      options: [
+        "Information published by newspapers and websites",
+        "Information shared verbally between employees during a meeting",
+        "Information the organization must control and maintain",
+        "Information that belongs to other organizations",
+      ],
+      answer: "C",
+      explanation: "Clause 3.11 defines it as information required to be controlled and maintained by an organization, and the medium on which it is contained."
+    },
+    { // Exam 3, question 4
+      clause: 5,
+      question: "With what must business continuity objectives be compatible?",
+      options: [
+        "The organization's strategic direction",
+        "The preferences of its suppliers",
+        "The habits of its older employees",
+        "The recommendations of its external auditors",
+      ],
+      answer: "A",
+      explanation: "Clause 5.1(a) requires the policy and objectives to be compatible with the strategic direction of the organization."
+    },
+    { // Exam 3, question 5
+      clause: 8,
+      question: "Which periods must continuity strategies consider?",
+      options: [
+        "Before, during and after a disruption",
+        "First, second and third quarters",
+        "During a disruption and the following day",
+        "Morning, evening and night shifts",
+      ],
+      answer: "A",
+      explanation: "Clause 8.3.1 requires strategies that consider options for before, during and after a disruption."
+    },
+    { // Exam 3, question 6
+      clause: 8,
+      question: "Whose continuity capabilities must the organization evaluate?",
+      options: [
+        "Its former employees and managers",
+        "Its competitors in other countries",
+        "Its relevant partners and suppliers",
+        "Its neighbours in the building",
+      ],
+      answer: "C",
+      explanation: "Clause 8.6(c) requires evaluation of the business continuity capabilities of relevant partners and suppliers."
+    },
+    { // Exam 3, question 7
+      clause: 9,
+      question: "Which of the following is an output of the management review?",
+      options: [
+        "Plans for the annual staff party",
+        "Decisions on improvement opportunities",
+        "Detailed results of employees' appraisals",
+        "Prices for the new product range",
+      ],
+      answer: "B",
+      explanation: "Clause 9.3.3.1 requires outputs to include decisions related to continual improvement opportunities and any need for changes to the BCMS."
+    },
+    { // Exam 3, question 8
+      clause: 8,
+      question: "What must the organization do after identifying the risks of disruption?",
+      options: [
+        "Analyse and evaluate them",
+        "Publish them online",
+        "Send them to competitors",
+        "Remove them from the records",
+      ],
+      answer: "A",
+      explanation: "Clause 8.2.3(b) requires the identified risks to be analysed and evaluated. The organization then determines which risks require treatment."
+    },
+    { // Exam 3, question 9
+      clause: 7,
+      question: "Which of the following is an example of a document's identification?",
+      options: [
+        "Its price and discount",
+        "Its storage temperature",
+        "Its title, date and author",
+        "Its weight and paper type",
+      ],
+      answer: "C",
+      explanation: "Clause 7.5.2(a) gives a title, date, author or reference number as examples of identification and description."
+    },
+    { // Exam 3, question 10
+      clause: 8,
+      question: "Which objective helps to decide how often data should be backed up?",
+      options: [
+        "Minimum business continuity objective (MBCO)",
+        "Recovery point objective (RPO)",
+        "Recovery time objective (RTO)",
+        "Maximum tolerable period of disruption (MTPD)",
+      ],
+      answer: "B",
+      explanation: "ISO 22301:2019 does not use the term RPO, but you may meet it in exams. The RPO is the point in time to which data must be recovered. The closest wording is in Clause 8.3.4(b), which lists information and data among the resources for continuity solutions."
+    },
+    { // Exam 3, question 11
+      clause: 4,
+      question: "What must the organization do with its BCMS according to Clause 4.4?",
+      options: [
+        "Transfer it to a consultant",
+        "Close it after certification",
+        "Limit it to emergencies and disasters",
+        "Establish, maintain and improve it",
+      ],
+      answer: "D",
+      explanation: "Clause 4.4 requires the organization to establish, implement, maintain and continually improve a BCMS, including the processes needed and their interactions."
+    },
+    { // Exam 3, question 12
+      clause: 8,
+      question: "What must the organization control under operational planning?",
+      options: [
+        "The prices set by its competitors",
+        "Outsourced processes and the supply chain",
+        "The business continuity policies of its customers",
+        "The private lives of its employees",
+      ],
+      answer: "B",
+      explanation: "Clause 8.1 requires the organization to ensure that outsourced processes and the supply chain are controlled."
+    },
+    { // Exam 3, question 13
+      clause: 3,
+      question: "Which term means the fulfilment of a requirement?",
+      options: [
+        "Monitoring",
+        "Measurement",
+        "Conformity",
+        "Competence",
+      ],
+      answer: "C",
+      explanation: "Clause 3.7 defines conformity as the fulfilment of a requirement."
+    },
+    { // Exam 3, question 14
+      clause: 3,
+      question: "Which clause of ISO 22301 contains the terms and definitions?",
+      options: [
+        "Clause 1",
+        "Clause 3",
+        "Clause 5",
+        "Clause 7",
+      ],
+      answer: "B",
+      explanation: "Clause 3 contains the terms and definitions. Clause 1 is the scope and Clause 2 lists the normative references."
+    },
+    { // Exam 3, question 15
+      clause: 7,
+      question: "Which of the following must people know about disruptions?",
+      options: [
+        "The profit lost in each minute",
+        "The history of the organization",
+        "Their own role and responsibilities",
+        "The names of all the shareholders",
+      ],
+      answer: "C",
+      explanation: "Clause 7.3(d) requires people to be aware of their role and responsibilities before, during and after disruptions."
+    },
+    { // Exam 3, question 16
+      clause: 6,
+      question: "What must business continuity objectives be, if practicable?",
+      options: [
+        "Permanent",
+        "Confidential",
+        "Measurable",
+        "Unlimited",
+      ],
+      answer: "C",
+      explanation: "Clause 6.2.1(b) requires objectives to be measurable, if practicable."
+    },
+    { // Exam 3, question 17
+      clause: 8,
+      question: "Which of the following is NOT required in a business continuity plan?",
+      options: [
+        "Resource requirements",
+        "Roles and responsibilities",
+        "Reporting requirements",
+        "A marketing campaign",
+      ],
+      answer: "D",
+      explanation: "Clause 8.4.4.3 lists the content of each plan, including roles and responsibilities, resource requirements and reporting requirements. A marketing campaign is not listed."
+    },
+    { // Exam 3, question 18
+      clause: 7,
+      question: "Which of the following is NOT covered by Clause 7?",
+      options: [
+        "Resources",
+        "Awareness",
+        "Communication",
+        "Risk assessment",
+      ],
+      answer: "D",
+      explanation: "Clause 7 covers resources, competence, awareness, communication and documented information. Risk assessment is in Clause 8.2.3."
+    },
+    { // Exam 3, question 19
+      clause: 8,
+      question: "On what must exercises be based?",
+      options: [
+        "Personal stories told by employees",
+        "Random events chosen by customers",
+        "Appropriate and well-planned scenarios",
+        "Popular films about natural disasters",
+      ],
+      answer: "C",
+      explanation: "Clause 8.5(b) requires exercises to be based on appropriate scenarios that are well planned with clearly defined aims and objectives."
+    },
+    { // Exam 3, question 20
+      clause: 0,
+      question: "In which stage of the PDCA cycle is the BCMS implemented and operated?",
+      options: [
+        "Plan",
+        "Do",
+        "Check",
+        "Act",
+      ],
+      answer: "B",
+      explanation: "The Introduction (0.3) describes Do as implement and operate."
+    },
+    { // Exam 3, question 21
+      clause: 3,
+      question: "What is an audit?",
+      options: [
+        "A test of the fire alarm system",
+        "An informal visit by a manager to one of the departments",
+        "A meeting to select a new supplier",
+        "A systematic, independent and documented process",
+      ],
+      answer: "D",
+      explanation: "Clause 3.2 defines an audit as a systematic, independent and documented process for obtaining audit evidence and evaluating it objectively."
+    },
+    { // Exam 3, question 22
+      clause: 4,
+      question: "Which clause of ISO 22301 covers the needs of interested parties?",
+      options: [
+        "Clause 4",
+        "Clause 5",
+        "Clause 8",
+        "Clause 9",
+      ],
+      answer: "A",
+      explanation: "Clause 4.2 covers understanding the needs and expectations of interested parties."
+    },
+    { // Exam 3, question 23
+      clause: 10,
+      question: "Which clause of ISO 22301 covers nonconformity and corrective action?",
+      options: [
+        "Clause 7",
+        "Clause 8",
+        "Clause 9",
+        "Clause 10",
+      ],
+      answer: "D",
+      explanation: "Clause 10.1 covers nonconformity and corrective action."
+    },
+    { // Exam 3, question 24
+      clause: 6,
+      question: "Which of the following is determined when planning to achieve objectives?",
+      options: [
+        "Which office to paint",
+        "Who will be responsible",
+        "Which product to sell",
+        "Who will be promoted",
+      ],
+      answer: "B",
+      explanation: "Clause 6.2.2 requires the organization to determine what will be done, the resources, who will be responsible, when it will be completed, and how results will be evaluated."
+    },
+    { // Exam 3, question 25
+      clause: 8,
+      question: "What must business continuity procedures be specific about?",
+      options: [
+        "The immediate steps to take",
+        "The expected yearly profit",
+        "The titles of the shareholders",
+        "The history of the building",
+      ],
+      answer: "A",
+      explanation: "Clause 8.4.1(a) requires procedures to be specific about the immediate steps to be taken during a disruption."
+    },
+    { // Exam 3, question 26
+      clause: 6,
+      question: "What must be considered when planning a change to the BCMS?",
+      options: [
+        "Its purpose and consequences",
+        "Its similarity to other companies",
+        "Its effect on advertising",
+        "Its popularity on social media",
+      ],
+      answer: "A",
+      explanation: "Clause 6.3(a) requires consideration of the purpose of the changes and their potential consequences."
+    },
+    { // Exam 3, question 27
+      clause: 7,
+      question: "What must follow an action taken to acquire competence?",
+      options: [
+        "A new assessment of the BCMS scope",
+        "An evaluation of its effectiveness",
+        "A new contract for the trainer",
+        "A higher salary for the person",
+      ],
+      answer: "B",
+      explanation: "Clause 7.2(c) requires actions to acquire competence and evaluation of their effectiveness."
+    },
+    { // Exam 3, question 28
+      clause: 4,
+      question: "What must be considered when determining the scope of the BCMS?",
+      options: [
+        "The number of audits planned for the year",
+        "The hobbies of the employees",
+        "The prices of the competitors",
+        "The organization's mission and goals",
+      ],
+      answer: "D",
+      explanation: "Clause 4.3.1 requires consideration of issues, requirements, and the organization's mission, goals and obligations."
+    },
+    { // Exam 3, question 29
+      clause: 0,
+      question: "Which of the following is one way to demonstrate conformity with ISO 22301?",
+      options: [
+        "Publishing a press article",
+        "Making a self-declaration",
+        "Increasing the sales budget",
+        "Opening a second office",
+      ],
+      answer: "B",
+      explanation: "The Introduction (0.5) lists self-determination and self-declaration, confirmation by interested parties or an external party, and certification."
+    },
+    { // Exam 3, question 30
+      clause: 10,
+      question: "To what must corrective actions be appropriate?",
+      options: [
+        "The effects of the nonconformities",
+        "The number of people in the audit team",
+        "The age of the documents",
+        "The wishes of the customers",
+      ],
+      answer: "A",
+      explanation: "Clause 10.1.2 requires corrective actions to be appropriate to the effects of the nonconformities encountered."
+    },
+    { // Exam 3, question 31
+      clause: 2,
+      question: "What does ISO 22300, the normative reference of ISO 22301, contain?",
+      options: [
+        "Product tests",
+        "Building codes",
+        "Audit fees",
+        "Vocabulary",
+      ],
+      answer: "D",
+      explanation: "Clause 2 refers to ISO 22300, Security and resilience – Vocabulary. It provides terms used in ISO 22301."
+    },
+    { // Exam 3, question 32
+      clause: 3,
+      question: "Which term means a measurable result?",
+      options: [
+        "Performance",
+        "Process",
+        "Activity",
+        "Policy",
+      ],
+      answer: "A",
+      explanation: "Clause 3.23 defines performance as a measurable result."
+    },
+    { // Exam 3, question 33
+      clause: 5,
+      question: "To whom is the performance of the BCMS reported?",
+      options: [
+        "The landlord",
+        "The media",
+        "Top management",
+        "The competitors",
+      ],
+      answer: "C",
+      explanation: "Clause 5.3(b) requires a responsibility to be assigned for reporting on the performance of the BCMS to top management."
+    },
+    { // Exam 3, question 34
+      clause: 8,
+      question: "Which of the following is an aim of continuity strategies?",
+      options: [
+        "To reduce the number of customers",
+        "To shorten the period of disruption",
+        "To increase the number of products",
+        "To lengthen the working day",
+      ],
+      answer: "B",
+      explanation: "Clause 8.3.2 includes reducing the likelihood of disruption, shortening its period, limiting its impact and providing adequate resources."
+    },
+    { // Exam 3, question 35
+      clause: 9,
+      question: "To whom must internal audit results be reported?",
+      options: [
+        "Relevant managers",
+        "Competing companies",
+        "All customers",
+        "Local newspapers",
+      ],
+      answer: "A",
+      explanation: "Clause 9.2.2(d) requires the results of audits to be reported to relevant managers."
+    },
+    { // Exam 3, question 36
+      clause: 3,
+      question: "What does \"outsource\" mean in ISO 22301?",
+      options: [
+        "To have an external organization perform a function",
+        "To sell part of the organization to investors",
+        "To buy new equipment from a foreign supplier",
+        "To move an activity to another department of the organization",
+      ],
+      answer: "A",
+      explanation: "Clause 3.22 defines outsource as making an arrangement where an external organization performs part of an organization's function or process."
+    },
+    { // Exam 3, question 37
+      clause: 5,
+      question: "To whom must the policy be communicated?",
+      options: [
+        "To all competitors in the market",
+        "To visitors of trade exhibitions",
+        "To people within the organization",
+        "To every newspaper in the country",
+      ],
+      answer: "C",
+      explanation: "Clause 5.2.2(b) requires the policy to be communicated within the organization. It must also be available to interested parties, as appropriate."
+    },
+    { // Exam 3, question 38
+      clause: 0,
+      question: "How does a BCMS benefit interested parties?",
+      options: [
+        "It gives them free products after a crisis",
+        "It allows them to manage the organization",
+        "It guarantees that no incident will affect them again",
+        "It protects life, property and the environment",
+      ],
+      answer: "D",
+      explanation: "The Introduction (0.2) lists protecting life, property and the environment among the benefits for interested parties."
+    },
+    { // Exam 3, question 39
+      clause: 5,
+      question: "Where must BCMS requirements be integrated?",
+      options: [
+        "Into the supplier's website",
+        "Into the sales brochures",
+        "Into the social media pages",
+        "Into the business processes",
+      ],
+      answer: "D",
+      explanation: "Clause 5.1(b) requires top management to ensure the integration of BCMS requirements into the organization's business processes."
+    },
+    { // Exam 3, question 40
+      clause: 9,
+      question: "What must the selection of internal auditors ensure?",
+      options: [
+        "Speed and low cost",
+        "Objectivity and impartiality",
+        "Silence and secrecy",
+        "Knowledge of the auditor's own work",
+      ],
+      answer: "B",
+      explanation: "Clause 9.2.2(c) requires auditors to be selected, and audits conducted, to ensure the objectivity and impartiality of the audit process."
+    },
+  ]
+});
+</script>
+
+<!-- ==================== EXAM 4 ==================== -->
+<script>
+EXAMS.push({
+  id: "iso-22301-bcms-4",
+  title: "Mock Exam 4",
+  minutes: 60,
+  passMark: 28,
+  questions: [
+    { // Exam 4, question 1
+      clause: 10,
+      question: "What must be kept as evidence after corrective action?",
+      options: [
+        "The results of the action",
+        "The photos of the employees",
+        "The price of the training",
+        "The cost of the meeting room",
+      ],
+      answer: "A",
+      explanation: "Clause 10.1.3 requires documented information as evidence of the nature of nonconformities, the actions taken, and the results of any corrective action."
+    },
+    { // Exam 4, question 2
+      clause: 3,
+      question: "What is continual improvement?",
+      options: [
+        "A daily check of the financial accounts",
+        "A recurring activity to enhance performance",
+        "A yearly increase in employees' salaries",
+        "A single project to replace old equipment",
+      ],
+      answer: "B",
+      explanation: "Clause 3.8 defines continual improvement as a recurring activity to enhance performance."
+    },
+    { // Exam 4, question 3
+      clause: 5,
+      question: "Which clause of ISO 22301 covers roles, responsibilities and authorities?",
+      options: [
+        "Clause 4",
+        "Clause 5",
+        "Clause 6",
+        "Clause 10",
+      ],
+      answer: "B",
+      explanation: "Clause 5.3 covers roles, responsibilities and authorities. It is part of Clause 5, Leadership."
+    },
+    { // Exam 4, question 4
+      clause: 6,
+      question: "What must be evaluated after acting on BCMS risks and opportunities?",
+      options: [
+        "The effectiveness of the actions",
+        "The number of risks found by each department",
+        "The number of customer visits",
+        "The design of the documents",
+      ],
+      answer: "A",
+      explanation: "Clause 6.1.2(b) requires the organization to plan how to evaluate the effectiveness of these actions."
+    },
+    { // Exam 4, question 5
+      clause: 5,
+      question: "Which of the following must top management communicate?",
+      options: [
+        "The importance of effective business continuity",
+        "The daily tasks of every single employee",
+        "The private details of the audit team members",
+        "The weaknesses of the competing companies",
+      ],
+      answer: "A",
+      explanation: "Clause 5.1(d) requires top management to communicate the importance of effective business continuity and of conforming to the BCMS requirements."
+    },
+    { // Exam 4, question 6
+      clause: 8,
+      question: "What must the organization do about unintended changes?",
+      options: [
+        "Repeat them every month",
+        "Hide them from auditors",
+        "Review their consequences",
+        "Announce them to the media",
+      ],
+      answer: "C",
+      explanation: "Clause 8.1 requires the organization to review the consequences of unintended changes and act to mitigate any adverse effects, as necessary."
+    },
+    { // Exam 4, question 7
+      clause: 9,
+      question: "What must the audit programme take into account?",
+      options: [
+        "Results of previous audits",
+        "Results of customer surveys",
+        "Prices of audit software",
+        "Preferences of the managers",
+      ],
+      answer: "A",
+      explanation: "Clause 9.2.2(a) requires the programme to consider the importance of the processes concerned and the results of previous audits."
+    },
+    { // Exam 4, question 8
+      clause: 8,
+      question: "When must continuity capabilities be evaluated, besides planned intervals?",
+      options: [
+        "After a change in the weather",
+        "After the office closes each day",
+        "After an incident or activation",
+        "After a sales promotion",
+      ],
+      answer: "C",
+      explanation: "Clause 8.6 requires evaluations at planned intervals, after an incident or activation, and when significant changes occur."
+    },
+    { // Exam 4, question 9
+      clause: 3,
+      question: "Which of the following is a resource, as defined in ISO 22301?",
+      options: [
+        "Laws and regulations",
+        "Risks and threats",
+        "Complaints and claims",
+        "Skills and technology",
+      ],
+      answer: "D",
+      explanation: "Clause 3.29 defines resources as all assets, people, skills, technology, premises, supplies and information that an organization needs to have available to operate and meet its objectives."
+    },
+    { // Exam 4, question 10
+      clause: 0,
+      question: "How does a BCMS support the business of an organization?",
+      options: [
+        "It removes the need for insurance",
+        "It protects its reputation and credibility",
+        "It reduces the need for employees",
+        "It guarantees that all of its activities will never stop",
+      ],
+      answer: "B",
+      explanation: "The Introduction (0.2) lists protecting and enhancing reputation and credibility, supporting strategic objectives, creating a competitive advantage and contributing to resilience."
+    },
+    { // Exam 4, question 11
+      clause: 8,
+      question: "Where and when must a business continuity plan be available?",
+      options: [
+        "At the main reception on weekdays",
+        "At the auditor's office each year",
+        "Where and when it is required",
+        "On social media during holidays",
+      ],
+      answer: "C",
+      explanation: "Clause 8.4.4.3 requires each plan to be usable and available at the time and place at which it is required."
+    },
+    { // Exam 4, question 12
+      clause: 7,
+      question: "What must be done with external documents needed for the BCMS?",
+      options: [
+        "Keep them out of the BCMS",
+        "Return them after reading",
+        "Rewrite and sell them",
+        "Identify and control them",
+      ],
+      answer: "D",
+      explanation: "Clause 7.5.3.2 requires documented information of external origin that is necessary for the BCMS to be identified, as appropriate, and controlled."
+    },
+    { // Exam 4, question 13
+      clause: 8,
+      question: "What must warning and communication procedures ensure during a disruption?",
+      options: [
+        "More visits to the company website",
+        "Fewer messages from customers",
+        "Lower telephone and internet costs",
+        "Available means of communication",
+      ],
+      answer: "D",
+      explanation: "Clause 8.4.3.1(c) requires procedures for ensuring the availability of the means of communication during a disruption."
+    },
+    { // Exam 4, question 14
+      clause: 1,
+      question: "What can ISO 22301 be used to assess?",
+      options: [
+        "The ability to meet continuity needs",
+        "The quality of the products an organization makes",
+        "The energy used by a building",
+        "The accuracy of financial reports",
+      ],
+      answer: "A",
+      explanation: "Clause 1 states that the document can be used to assess an organization's ability to meet its own business continuity needs and obligations."
+    },
+    { // Exam 4, question 15
+      clause: 6,
+      question: "Where must business continuity objectives be established?",
+      options: [
+        "At relevant functions and levels",
+        "At the certification body's office",
+        "At the sites of the competitors",
+        "At the homes of the managers",
+      ],
+      answer: "A",
+      explanation: "Clause 6.2.1 requires objectives to be established at relevant functions and levels."
+    },
+    { // Exam 4, question 16
+      clause: 7,
+      question: "What must people understand about not conforming to the BCMS?",
+      options: [
+        "Its history",
+        "Its market value",
+        "Its popularity",
+        "Its implications",
+      ],
+      answer: "D",
+      explanation: "Clause 7.3(c) requires awareness of the implications of not conforming to the BCMS requirements."
+    },
+    { // Exam 4, question 17
+      clause: 8,
+      question: "What does the minimum business continuity objective (MBCO) set?",
+      options: [
+        "The shortest time between two exercises",
+        "The lowest budget for the BCMS project",
+        "The smallest number of response teams",
+        "The lowest acceptable level of delivery",
+      ],
+      answer: "D",
+      explanation: "ISO 22301:2019 does not use the term MBCO, but you may meet it in exams. The closest wording is in Clause 8.2.2(e): resuming activities at a specified minimum acceptable capacity."
+    },
+    { // Exam 4, question 18
+      clause: 5,
+      question: "Which of the following is NOT a duty of top management in Clause 5?",
+      options: [
+        "Assigning responsibilities",
+        "Ensuring resources are available",
+        "Conducting every exercise in person",
+        "Establishing the policy",
+      ],
+      answer: "C",
+      explanation: "Clause 5 requires top management to establish the policy, ensure resources and assign responsibilities. It does not require it to conduct exercises in person."
+    },
+    { // Exam 4, question 19
+      clause: 3,
+      question: "What is a policy?",
+      options: [
+        "Agreements signed with the suppliers of goods",
+        "Intentions and direction expressed by top management",
+        "Opinions collected from customers in a survey",
+        "Detailed instructions for operating a machine or system safely",
+      ],
+      answer: "B",
+      explanation: "Clause 3.24 defines policy as the intentions and direction of an organization, as formally expressed by its top management."
+    },
+    { // Exam 4, question 20
+      clause: 3,
+      question: "What is effectiveness?",
+      options: [
+        "The number of documents in the system",
+        "The amount of money saved by the end of each project or year",
+        "The extent to which planned results are achieved",
+        "The speed at which employees write reports",
+      ],
+      answer: "C",
+      explanation: "Clause 3.12 defines effectiveness as the extent to which planned activities are realized and planned results achieved."
+    },
+    { // Exam 4, question 21
+      clause: 4,
+      question: "In what form must the BCMS scope be available?",
+      options: [
+        "As an advertisement",
+        "As documented information",
+        "As a verbal explanation",
+        "As a television report",
+      ],
+      answer: "B",
+      explanation: "Clause 4.3.1 requires the scope to be available as documented information."
+    },
+    { // Exam 4, question 22
+      clause: 4,
+      question: "What must be identified for inclusion in the BCMS scope?",
+      options: [
+        "Hobbies and interests",
+        "Awards and prizes",
+        "Taxes and penalties",
+        "Products and services",
+      ],
+      answer: "D",
+      explanation: "Clause 4.3.2(b) requires the organization to identify the products and services to be included in the BCMS."
+    },
+    { // Exam 4, question 23
+      clause: 5,
+      question: "What must top management promote in the BCMS?",
+      options: [
+        "Lower quality standards",
+        "Continual improvement",
+        "Longer disruptions",
+        "Fewer internal audits",
+      ],
+      answer: "B",
+      explanation: "Clause 5.1(g) requires top management to promote continual improvement."
+    },
+    { // Exam 4, question 24
+      clause: 6,
+      question: "Which question does planning for objectives answer?",
+      options: [
+        "How old is the building?",
+        "What do competitors charge?",
+        "When will it be completed?",
+        "Who won the last tender?",
+      ],
+      answer: "C",
+      explanation: "Clause 6.2.2(d) requires the organization to determine when the work to achieve an objective will be completed."
+    },
+    { // Exam 4, question 25
+      clause: 8,
+      question: "What must be defined before assessing impacts in the BIA?",
+      options: [
+        "Meeting rooms and times",
+        "Impact types and criteria",
+        "Sales areas and prices",
+        "Staff uniforms and badges",
+      ],
+      answer: "B",
+      explanation: "Clause 8.2.2(a) requires the organization to define the impact types and criteria that are relevant to its context."
+    },
+    { // Exam 4, question 26
+      clause: 7,
+      question: "What can the extent of documented information depend on?",
+      options: [
+        "The number of external auditors",
+        "The colour of the paper",
+        "The size of the organization",
+        "The age of the auditors",
+      ],
+      answer: "C",
+      explanation: "The note in Clause 7.5.1 states that the extent can differ with the size and type of organization, the complexity of processes and the competence of persons."
+    },
+    { // Exam 4, question 27
+      clause: 0,
+      question: "Which stage of the PDCA cycle maintains and improves the BCMS?",
+      options: [
+        "Plan",
+        "Do",
+        "Check",
+        "Act",
+      ],
+      answer: "D",
+      explanation: "The Introduction (0.3) describes Act as maintain and improve."
+    },
+    { // Exam 4, question 28
+      clause: 3,
+      question: "Which term means determining the status of a system, process or activity?",
+      options: [
+        "Outsourcing",
+        "Monitoring",
+        "Competence",
+        "Conformity",
+      ],
+      answer: "B",
+      explanation: "Clause 3.18 defines monitoring as determining the status of a system, a process or an activity."
+    },
+    { // Exam 4, question 29
+      clause: 7,
+      question: "From what must documented information be protected?",
+      options: [
+        "Use by authorized staff",
+        "Approval by managers",
+        "Loss of confidentiality",
+        "Regular review",
+      ],
+      answer: "C",
+      explanation: "Clause 7.5.3.1(b) gives loss of confidentiality, improper use and loss of integrity as examples."
+    },
+    { // Exam 4, question 30
+      clause: 0,
+      question: "What does the word \"should\" indicate in ISO 22301?",
+      options: [
+        "A permission",
+        "A recommendation",
+        "A prohibition",
+        "A requirement",
+      ],
+      answer: "B",
+      explanation: "The Introduction (0.5) explains that \"should\" indicates a recommendation. \"Shall\" indicates a requirement and \"may\" a permission."
+    },
+    { // Exam 4, question 31
+      clause: 9,
+      question: "What must follow-up audit activities verify?",
+      options: [
+        "The auditors' salaries",
+        "The customers' identity",
+        "The actions taken",
+        "The company's profits",
+      ],
+      answer: "C",
+      explanation: "Clause 9.2.2(g) requires follow-up audit actions to include the verification of the actions taken and the reporting of the results."
+    },
+    { // Exam 4, question 32
+      clause: 10,
+      question: "What must the organization check after finding one nonconformity?",
+      options: [
+        "Whether competitors know it",
+        "Whether sales have increased",
+        "Whether the logo is correct",
+        "Whether similar ones exist",
+      ],
+      answer: "D",
+      explanation: "Clause 10.1.2(b) requires the organization to determine whether similar nonconformities exist or could potentially occur."
+    },
+    { // Exam 4, question 33
+      clause: 8,
+      question: "What does Clause 8 of ISO 22301 focus on?",
+      options: [
+        "Operation",
+        "Leadership",
+        "Improvement",
+        "Support",
+      ],
+      answer: "A",
+      explanation: "Clause 8 is Operation. It covers the BIA, risk assessment, strategies, plans, exercises and evaluation of capabilities."
+    },
+    { // Exam 4, question 34
+      clause: 9,
+      question: "What does Clause 9 of ISO 22301 focus on?",
+      options: [
+        "Context of the organization",
+        "Terms and definitions",
+        "Performance evaluation",
+        "Leadership and policy",
+      ],
+      answer: "C",
+      explanation: "Clause 9 is Performance evaluation. It covers monitoring and measurement, internal audit and management review."
+    },
+    { // Exam 4, question 35
+      clause: 8,
+      question: "Which concern must plans consider when managing immediate consequences?",
+      options: [
+        "The welfare of individuals",
+        "The approval of the certification body",
+        "The sales of the month",
+        "The value of the brand",
+      ],
+      answer: "A",
+      explanation: "Clause 8.4.4.2(d) refers to the welfare of individuals, the prevention of further loss of prioritized activities, and the impact on the environment."
+    },
+    { // Exam 4, question 36
+      clause: 3,
+      question: "Which term means a result to be achieved?",
+      options: [
+        "Objective",
+        "Incident",
+        "Requirement",
+        "Resource",
+      ],
+      answer: "A",
+      explanation: "Clause 3.20 defines an objective as a result to be achieved."
+    },
+    { // Exam 4, question 37
+      clause: 8,
+      question: "What must teams assess an impact against before starting a formal response?",
+      options: [
+        "Previous sales results",
+        "Pre-defined thresholds",
+        "Customer opinions",
+        "Competitors' plans",
+      ],
+      answer: "B",
+      explanation: "Clause 8.4.2.3(b) requires teams to be competent to assess the impact against pre-defined thresholds that justify initiating a formal response."
+    },
+    { // Exam 4, question 38
+      clause: 7,
+      question: "Which of the following can help a person acquire competence?",
+      options: [
+        "Training or mentoring",
+        "A higher salary",
+        "A larger office",
+        "A longer employment contract",
+      ],
+      answer: "A",
+      explanation: "The note in Clause 7.2 gives training, mentoring, reassignment and hiring competent persons as examples of applicable actions."
+    },
+    { // Exam 4, question 39
+      clause: 8,
+      question: "Who decides the order of the BIA and the risk assessment?",
+      options: [
+        "The local authority",
+        "The main customer",
+        "The certification body",
+        "The organization itself",
+      ],
+      answer: "D",
+      explanation: "The note in Clause 8.2.1 states that the organization determines the order in which the two are conducted."
+    },
+    { // Exam 4, question 40
+      clause: 4,
+      question: "What must the organization determine about interested parties?",
+      options: [
+        "Their personal income",
+        "Their holiday dates",
+        "Their own business continuity plans",
+        "Their relevant requirements",
+      ],
+      answer: "D",
+      explanation: "Clause 4.2.1 requires the organization to determine the relevant interested parties and their relevant requirements."
+    },
+  ]
+});
+</script>
+
+<section id="home">
+  <header>
+    <div class="wrap"><h1>ISO 22301:2019 BCMS Lead Implementer Mock Exams</h1><p id="lead" tabindex="-1"></p><dl class="facts" id="tally"></dl></div>
+    <div class="curve" aria-hidden="true"></div>
+  </header>
+  <div class="wrap">
+    <div id="rows"></div>
+    <div class="tools"><p>Results are kept only in this browser on this device. Copy the summary to send it to your trainer. These are practice questions, not official exam questions.</p><button id="copy">Copy my results</button><button id="wipe">Clear all results</button></div>
+  </div>
+</section>
+
+<section id="start" hidden>
+  <div class="wrap">
+    <button class="back" data-home>All exams</button>
+    <h1 id="t1" tabindex="-1"></h1>
+    <p class="sub" id="t2"></p>
+    <dl class="facts" id="facts"></dl>
+    <div class="go"><button class="main" id="begin">Start exam</button></div>
+    <p class="note" id="note"></p>
+  </div>
+  <div class="curve" aria-hidden="true"></div>
+</section>
+
+<section id="exam" hidden>
+  <div id="bar">
+    <div class="wrap"><b id="t3"></b><span id="clock" role="timer" aria-label="Time remaining"></span><button id="finish">Finish</button></div>
+    <div id="left"><i></i></div>
+  </div>
+  <div class="wrap" id="body">
+    <main>
+      <div class="qtop"><h2 id="qn" tabindex="-1"></h2><button id="flag" aria-pressed="false"></button></div>
+      <fieldset><legend id="qt"></legend><div id="opts"></div></fieldset>
+      <div class="nav"><button id="prev">Previous</button><button class="main" id="next">Next</button></div>
+    </main>
+    <aside>
+      <h2>All questions</h2>
+      <p id="count"></p>
+      <div id="map"></div>
+      <p>Filled: answered. Yellow corner: marked for review.</p>
+    </aside>
+  </div>
+</section>
+
+<section id="res" hidden>
+  <div id="score"><div class="wrap">
+    <div id="pts"></div>
+    <div><h1 id="verdict" tabindex="-1"></h1><p id="sum"></p><p id="rest"></p><div class="go"><button class="main" data-home>Back to all exams</button><button id="again">Take this exam again</button></div></div>
+  </div></div>
+  <div class="wrap sec"><h2>Results by clause</h2><div id="clauses"></div><p class="key" id="lowkey"></p></div>
+  <div class="wrap sec" id="review"><h2>Answers and explanations</h2><div id="filters"></div><div id="list"></div><div class="end"><button class="main" data-home>Back to all exams</button></div></div>
+</section>
+
+<dialog id="dlg" aria-labelledby="dh"><h2 id="dh"></h2><p id="dp"></p><div><button class="main" id="yes"></button><button id="no"></button></div></dialog>
+<div class="sr" id="live" role="status"></div>
+
+<script>
+{
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+const L = 'ABCDEFGH', plural = (n, w) => n + ' ' + w + (n === 1 ? '' : 's');
+const mmss = s => String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0');
+const clause = c => +c ? `Clause ${c}` : 'Introduction';
+
+/* ---------- Storage: one record per exam for the latest attempt, one for the history ---------- */
+const mem = {};   // used when the browser blocks storage
+const get = k => { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return mem[k] || null; } };
+const put = (k, v) => { mem[k] = v; try { v ? localStorage.setItem(k, JSON.stringify(v)) : localStorage.removeItem(k); } catch (e) {} };
+const key = x => 'exam:' + x.id;
+const load = x => { const d = get(key(x)); return d && Array.isArray(d.ans) && d.ans.length === x.questions.length && Array.isArray(d.flag) ? d : null; };
+const history = x => { const h = get(key(x) + ':history'); return Array.isArray(h) ? h : []; };
+const total = x => x.minutes * 60000;
+const points = (x, s) => x.questions.filter((q, i) => q.answer === s.ans[i]).length;
+const count = s => s.ans.filter(Boolean).length;
+const secs = s => Math.max(0, Math.ceil((s.end - Date.now()) / 1000));
+
+/* Records a finished attempt once, also when two tabs are open */
+function record(x, s) {
+  const h = history(x);
+  if (!h.some(a => a.end === s.end)) { h.push({ end: s.end, score: points(x, s), used: s.used, at: s.end - total(x) + s.used }); put(key(x) + ':history', h); }
+}
+function close(x, s, auto) {
+  s.phase = 'done'; s.auto = auto; s.used = Math.max(0, Math.min(total(x), total(x) - (s.end - Date.now())));
+  put(key(x), s); record(x, s);
+}
+/* Closes any exam whose time ran out, and records results saved by the earlier single-exam page */
+function settle() {
+  let n = 0;
+  for (const x of EXAMS) {
+    const s = load(x);
+    if (!s) continue;
+    if (s.phase === 'exam' && s.end <= Date.now()) { close(x, s, true); n++; }
+    else if (s.phase === 'done') record(x, s);
+  }
+  return n;
+}
+const best = x => Math.max(-1, ...history(x).map(a => a.score));
+
+/* ---------- Pages: #home, #exam-1, #exam-2 ... ---------- */
+let E = null, Q = [], N = 0, S = null, view = '', fresh = false, said = 0;
+const show = id => { view = id; for (const s of ['home', 'start', 'exam', 'res']) $(s).hidden = s !== id; scrollTo(0, 0); };
+const nav = h => { if (location.hash === '#' + h) route(); else location.hash = h; };
+function route() {
+  if ($('dlg').open) $('dlg').close();
+  settle();
+  const m = location.hash.match(/^#exam-(\d+)$/);
+  E = m && EXAMS[m[1] - 1] || null;
+  if (!E) { fresh = false; return home(); }
+  Q = E.questions; N = Q.length; S = load(E); said = 0;
+  if (S && S.phase === 'exam') openExam();
+  else if (S && !fresh) result();
+  else intro();
+  fresh = false;
+}
+addEventListener('hashchange', route);
+addEventListener('storage', () => { if (view === 'home') home(); });
+document.addEventListener('click', e => { if (e.target.closest('[data-home]')) nav('home'); });
+
+/* ---------- Dialog ---------- */
+let onYes = null;
+function ask(title, text, yes, no, fn) {
+  $('dh').textContent = title; $('dp').textContent = text; $('yes').textContent = yes; $('no').textContent = no;
+  onYes = fn; $('dlg').showModal();
+}
+$('yes').onclick = () => { $('dlg').close(); onYes(); };
+$('no').onclick = () => $('dlg').close();
+
+/* ---------- Home ---------- */
+function home() {
+  const y = scrollY, same = view === 'home';
+  show('home');
+  if (same) scrollTo(0, y);
+  const done = EXAMS.filter(x => best(x) >= 0).length, passed = EXAMS.filter(x => best(x) >= x.passMark).length, left = EXAMS.length - done;
+  $('lead').textContent = !done ? 'Choose an exam to begin. You can take them in any order.'
+    : left ? `You have completed ${done} of ${EXAMS.length} exams. ${left} ${left === 1 ? 'exam remains' : 'exams remain'}.`
+    : passed === EXAMS.length ? 'You have completed and passed all the exams.'
+    : 'You have completed all the exams. Retake the ones you have not passed.';
+  $('tally').innerHTML = [['Completed', `${done} of ${EXAMS.length}`], ['Passed', passed], ['Remaining', left]].map(([t, d]) => `<div><dt>${t}</dt><dd>${d}</dd></div>`).join('');
+  $('rows').innerHTML = EXAMS.map((x, i) => {
+    const s = load(x), h = history(x), b = best(x), n = x.questions.length, going = s && s.phase === 'exam', pass = b >= x.passMark;
+    const result = b >= 0 ? `${b} / ${n}, ${pass ? 'passed' : 'not passed'}` : '';
+    const last = h.length ? h[h.length - 1] : null;
+    const when = last ? new Date(last.at).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }) : '';
+    const more = !last ? '' : h.length > 1 ? `Best of ${h.length} attempts. Latest: ${last.score} / ${n} on ${when}` : `Taken on ${when}`;
+    return `<article class="row" id="row-${i + 1}"><div><h2>${esc(x.title)}</h2>${x.about ? `<p>${esc(x.about)}</p>` : ''}<p>${n} questions, ${x.minutes} minutes, ${x.passMark} to pass</p></div><div>` +
+      (going ? `<div class="big going">In progress, <span data-left="${i}">${mmss(secs(s))}</span> left</div><p>${count(s)} of ${n} answered. The clock is running.${result ? ` Best so far: ${result}.` : ''}</p>`
+        : result ? `<div class="big ${pass ? 'pass' : 'fail'}">${pass ? 'Passed' : 'Not passed'}: ${b} / ${n}</div><div class="track"><i style="width:${b / n * 100}%"></i><u style="left:${x.passMark / n * 100}%"></u></div><p>${more}</p>`
+        : '<div class="big">Not started</div>') +
+      '</div><div class="acts">' +
+      (going ? `<button class="main" data-open="${i + 1}">Resume exam</button>`
+        : result ? `${s ? `<button data-open="${i + 1}">Review answers</button>` : ''}<button data-again="${i + 1}"${pass ? '' : ' class="main"'}>Take again</button>`
+        : `<button class="main" data-open="${i + 1}">Open exam ${i + 1}</button>`) + '</div></article>';
+  }).join('');
+  $('copy').disabled = !done;
+  $('wipe').disabled = !EXAMS.some(x => load(x) || history(x).length);
+}
+$('rows').onclick = e => {
+  const d = e.target.dataset, n = d.open || d.again;
+  if (n) { fresh = !!d.again; nav('exam-' + n); }
+};
+$('copy').onclick = () => {
+  const text = 'ISO 22301:2019 BCMS Lead Implementer Mock Exams\n' + EXAMS.map(x => {
+    const b = best(x), k = history(x).length;
+    return `${x.title}: ` + (b < 0 ? 'not completed' : `${b} / ${x.questions.length}, ${b >= x.passMark ? 'passed' : 'not passed'} (${k > 1 ? `best of ${k} attempts` : '1 attempt'})`);
+  }).join('\n');
+  ask('Your results', text, 'Copy', 'Close', async () => {
+    let ok = true;
+    try { await navigator.clipboard.writeText(text); } catch (e) { ok = false; }
+    $('copy').textContent = $('live').textContent = ok ? 'Copied' : 'Copy blocked by the browser';
+    setTimeout(() => $('copy').textContent = 'Copy my results', 2500);
+  });
+};
+$('wipe').onclick = () => ask('Clear all results?', 'All scores and saved answers in this browser will be deleted. An exam in progress will be lost. This cannot be undone.', 'Clear all', 'Cancel', () => {
+  for (const x of EXAMS) { put(key(x), null); put(key(x) + ':history', null); }
+  home();
+});
+
+/* ---------- Start screen of one exam ---------- */
+function intro() {
+  show('start');
+  $('t1').textContent = E.title; $('t2').textContent = E.about || '';
+  $('facts').innerHTML = [['Questions', N], ['Minutes', E.minutes], ['Correct answers to pass', E.passMark]].map(([t, d]) => `<div><dt>${t}</dt><dd>${d}</dd></div>`).join('');
+  const other = EXAMS.find(x => { const s = load(x); return x !== E && s && s.phase === 'exam'; });
+  $('note').textContent = (other ? `${other.title} is still in progress and its clock is running. ` : '') +
+    'The clock starts when you press the button and keeps running if you leave or close the page. Your answers are saved. You can change them until you finish, and they are submitted automatically when time runs out.';
+  $('t1').focus({ preventScroll: true });
+}
+$('begin').onclick = () => {
+  S = { phase: 'exam', end: Date.now() + total(E), cur: 0, ans: Array(N).fill(''), flag: Array(N).fill(false) };
+  save(); openExam();
+};
+
+/* ---------- Timer: runs against a fixed end time, so it stays right after a reload ---------- */
+function time() {
+  if (view === 'home') {
+    if (settle()) home();
+    else document.querySelectorAll('[data-left]').forEach(b => { const s = load(EXAMS[b.dataset.left]); if (s) b.textContent = mmss(secs(s)); });
+  }
+  if (view !== 'exam') return;
+  const s = secs(S), m = Math.ceil(s / 60), c = s <= 60 ? 'last' : s <= 600 ? 'warn' : '';
+  $('clock').textContent = mmss(s);
+  $('clock').className = $('left').className = c;
+  $('left').firstElementChild.style.width = Math.min(100, s * 100000 / total(E)) + '%';
+  const mark = [1, 5, 10].find(x => m <= x) || 0;
+  if (mark && mark !== said) { said = mark; $('live').textContent = 'Less than ' + plural(mark, 'minute') + ' remaining'; }
+  if (S.end <= Date.now()) submit(true);
+}
+setInterval(time, 250);
+
+/* ---------- Questions ---------- */
+const save = () => put(key(E), S);
+function openExam() {
+  $('t3').textContent = E.title;
+  $('map').innerHTML = Q.map((q, i) => `<button>${i + 1}</button>`).join('');
+  show('exam'); go(Math.min(S.cur || 0, N - 1)); time(); $('qn').focus({ preventScroll: true });
+}
+function go(i) {
+  S.cur = i; save();
+  const q = Q[i];
+  $('qn').textContent = `Question ${i + 1} of ${N}`;
+  $('qt').textContent = q.question;
+  $('opts').innerHTML = q.options.map((o, k) =>
+    `<label class="opt"><input type="radio" name="opt" id="opt${L[k]}" value="${L[k]}"${S.ans[i] === L[k] ? ' checked' : ''}><span class="let">${L[k]}</span><span>${esc(o)}</span></label>`).join('');
+  $('prev').disabled = i === 0;
+  $('next').textContent = i === N - 1 ? 'Finish exam' : 'Next';
+  side();
+}
+function side() {
+  const f = S.flag[S.cur], m = S.flag.filter(Boolean).length;
+  $('flag').setAttribute('aria-pressed', f);
+  $('flag').textContent = f ? 'Marked for review' : 'Mark for review';
+  $('count').textContent = `${count(S)} of ${N} answered` + (m ? `, ${m} marked` : '');
+  [...$('map').children].forEach((b, i) => {
+    b.className = (S.ans[i] ? 'ans ' : '') + (S.flag[i] ? 'flg' : '');
+    i === S.cur ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current');
+    b.setAttribute('aria-label', `Question ${i + 1}, ${S.ans[i] ? 'answered' : 'not answered'}${S.flag[i] ? ', marked for review' : ''}`);
+  });
+}
+const jump = i => { go(i); scrollTo(0, 0); $('qn').focus({ preventScroll: true }); };
+$('opts').onchange = e => { S.ans[S.cur] = e.target.value; save(); side(); };
+$('flag').onclick = () => { S.flag[S.cur] = !S.flag[S.cur]; save(); side(); };
+$('prev').onclick = () => jump(S.cur - 1);
+$('next').onclick = () => S.cur === N - 1 ? finish() : jump(S.cur + 1);
+$('map').onclick = e => { const i = [...$('map').children].indexOf(e.target); if (i >= 0) jump(i); };
+
+/* ---------- Finish ---------- */
+function finish() {
+  const u = N - count(S), m = S.flag.filter(Boolean).length;
+  ask('Finish the exam?',
+    (u ? `${plural(u, 'question')} not answered. Unanswered questions score zero. ` : 'All questions are answered. ') +
+    (m ? `${plural(m, 'question')} marked for review. ` : '') + 'You cannot change your answers after this.',
+    'Finish and see result', 'Keep working', () => submit(false));
+}
+$('finish').onclick = finish;
+function submit(auto) {
+  if ($('dlg').open) $('dlg').close();
+  const now = load(E);
+  if (now && now.phase === 'done' && now.end === S.end) S = now;   // already finished in another tab
+  else close(E, S, auto);
+  result();
+}
+
+/* ---------- Result ---------- */
+const state = i => !S.ans[i] ? 'none' : S.ans[i] === Q[i].answer ? 'right' : 'wrong';
+let filter = 'all';
+function result() {
+  show('res'); filter = 'all';
+  const st = Q.map((q, i) => state(i)), n = k => st.filter(x => x === k).length, r = n('right'), pass = r >= E.passMark;
+  const s = Math.round(S.used / 1000), ratio = E.passMark / N, done = EXAMS.filter(x => best(x) >= 0).length, left = EXAMS.length - done;
+  $('pts').innerHTML = `${r}<small> / ${N}</small>`;
+  $('verdict').textContent = `${E.title}: ${pass ? 'passed' : 'not passed'}`;
+  $('sum').textContent = `${Math.round(r / N * 1000) / 10}% correct. The pass mark is ${E.passMark} of ${N}. ` +
+    `${n('wrong')} incorrect, ${n('none')} not answered. ` +
+    (S.auto ? 'Time ran out, so your answers were submitted automatically.' : `Time used: ${Math.floor(s / 60)} min ${s % 60} s.`);
+  $('rest').textContent = `${done} of ${EXAMS.length} exams completed, ${left} remaining.`;
+  $('clauses').innerHTML = [...new Set(Q.map(q => +q.clause))].sort((a, b) => a - b).map(c => {
+    const ix = Q.map((q, i) => i).filter(i => +Q[i].clause === c), g = ix.filter(i => st[i] === 'right').length;
+    return `<div class="cl${g / ix.length < ratio ? ' low' : ''}"><span>${clause(c)}${c ? ': ' + esc(CLAUSES[c] || '') : ''}</span><div><i style="width:${g / ix.length * 100}%"></i></div><b>${g} / ${ix.length}</b></div>`;
+  }).join('');
+  $('lowkey').textContent = `Clauses in red are below ${Math.round(ratio * 100)}%. Study these first.`;
+  $('lowkey').hidden = !document.querySelector('.cl.low');
+  list(); $('verdict').focus({ preventScroll: true });
+}
+function list() {
+  const F = { all: ['All', i => true], bad: ['Incorrect', i => state(i) === 'wrong'], none: ['Not answered', i => state(i) === 'none'], right: ['Correct', i => state(i) === 'right'], flag: ['Marked', i => S.flag[i]] };
+  const all = Q.map((q, i) => i);
+  $('filters').innerHTML = Object.entries(F).map(([k, [t, f]]) => `<button id="f-${k}" aria-pressed="${k === filter}">${t} (${all.filter(f).length})</button>`).join('');
+  const word = { right: 'Correct', wrong: 'Incorrect', none: 'Not answered' };
+  $('list').innerHTML = all.filter(F[filter][1]).map(i => {
+    const q = Q[i], a = S.ans[i], k = state(i);
+    return `<article class="item"><header><b>Question ${i + 1}</b><span class="st ${k}">${word[k]}</span><span>${clause(q.clause)}</span></header><h3>${esc(q.question)}</h3><ol>` +
+      q.options.map((o, j) => {
+        const l = L[j], ok = l === q.answer, me = l === a;
+        return `<li class="${ok ? 'key-r' : me ? 'key-w' : ''}"><b>${l}</b><span>${esc(o)}${ok ? `<em>Correct answer${me ? ', your answer' : ''}</em>` : me ? '<em>Your answer</em>' : ''}</span></li>`;
+      }).join('') + `</ol><p class="why"><b>Explanation:</b> ${esc(q.explanation)}</p></article>`;
+  }).join('') || '<p class="item">No questions in this group.</p>';
+}
+$('filters').onclick = e => { if (e.target.id) { const id = e.target.id; filter = id.slice(2); list(); $(id).focus(); } };
+$('again').onclick = () => { fresh = true; route(); };
+
+/* ---------- Capacity curve: normal operation, disruption, recovery ---------- */
+const cap = x => x < 10 ? 1 : x < 14 ? 1 - (x - 9) * .17 : x < 20 ? .16 : x < 34 ? .16 + .84 * (1 - Math.cos((x - 19) / 15 * Math.PI)) / 2 : 1;
+document.querySelectorAll('.curve').forEach(c => c.innerHTML = Array.from({ length: 40 }, (_, x) => {
+  const v = cap(x);
+  return `<i style="clip-path:inset(${100 - v * 100}% 0 0 0);background:${v > .9 ? '#3b4fd8' : v > .7 ? '#4590d0' : v > .5 ? '#4fc1c6' : v > .3 ? '#f7e463' : v > .2 ? '#f0953f' : '#e8452c'}"></i>`;
+}).join(''));
+
+route();
+}
+</script>
+</body>
+</html>
